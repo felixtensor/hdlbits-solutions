@@ -1,0 +1,15 @@
+# Simulation / synthesis artifacts
+*.vcd
+*.vvp
+*.out
+*.log
+work/
+transcript
+*.jou
+*.wlf
+
+# Editor / OS
+.DS_Store
+*.swp
+.vscode/
+.idea/

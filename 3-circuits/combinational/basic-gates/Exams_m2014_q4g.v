@@ -1,0 +1,12 @@
+// HDLBits: Exams/m2014_q4g  —  https://hdlbits.01xz.net/wiki/Exams/m2014_q4g
+
+module top_module (
+    input in1,
+    input in2,
+    input in3,
+    output out);
+	
+    wire temp;
+    assign temp = ~ (in1 ^ in2);
+    assign out = temp ^ in3;
+endmodule
