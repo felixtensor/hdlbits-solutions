@@ -2,7 +2,7 @@
 
 module top_module(
     input [2:0] in,
-    output [1:0] out
+    output reg [1:0] out
 );
     always @ (*) begin
         out = 0;

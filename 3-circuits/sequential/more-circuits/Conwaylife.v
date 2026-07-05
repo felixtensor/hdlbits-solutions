@@ -14,7 +14,7 @@ module top_module(
     input clk,
     input load,
     input [255:0] data,
-    output [255:0] q
+    output reg [255:0] q
 );
     reg [3:0] nb [255:0];       // nb[k] = live neighbor count for cell k (0-8)
     reg [15:0] mix [15:0];      // 16x16 grid state

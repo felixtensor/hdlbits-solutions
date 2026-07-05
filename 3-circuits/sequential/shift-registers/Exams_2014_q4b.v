@@ -19,7 +19,7 @@ module MUXDFF (
     input R,
     input E,
     input L,
-    output Q
+    output reg Q
 );
     wire tmp;
     assign tmp = L ? R : (E ? w : Q);

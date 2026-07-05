@@ -24,5 +24,5 @@ module top_module(clk, reset, in, out);
             present_state = next_state;
         end
     end
-    assign out = (present_state ** B);
+    assign out = (present_state == B);
 endmodule

@@ -22,6 +22,6 @@ module top_module (
         endcase
     end
 
-    assign Y0 = (next_state ** B || next_state ** D);
-    assign z = (y ** D || y ** E);
+    assign Y0 = (next_state == B || next_state == D);
+    assign z = (y == D || y == E);
 endmodule

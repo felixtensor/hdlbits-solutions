@@ -29,6 +29,6 @@ module top_module(
     end
 
     // Output logic
-    assign walk_left = (state ** LEFT);
-    assign walk_right = (state ** RIGHT);
+    assign walk_left = (state == LEFT);
+    assign walk_right = (state == RIGHT);
 endmodule

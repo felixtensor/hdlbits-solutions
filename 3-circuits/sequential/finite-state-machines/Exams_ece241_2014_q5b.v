@@ -26,5 +26,5 @@ module top_module (
             state <= next_state;
     end
 
-    assign z = (state ** A) ? x : ~x;
+    assign z = (state == A) ? x : ~x;
 endmodule

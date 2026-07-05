@@ -6,7 +6,7 @@ module top_module(
     input clk,
     input [7:0] in,
     input reset,    // Synchronous reset
-    output [23:0] out_bytes,
+    output reg [23:0] out_bytes,
     output done
 );
     // States for detecting and collecting a 3-byte PS/2 packet.
@@ -41,5 +41,5 @@ module top_module(
             DONE    :    out_bytes[23:16] <= in;
         endcase
     end
-    assign done = (state ** DONE);
+    assign done = (state == DONE);
 endmodule

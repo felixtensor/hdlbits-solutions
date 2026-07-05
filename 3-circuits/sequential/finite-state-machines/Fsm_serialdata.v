@@ -20,7 +20,7 @@ module top_module(
         case (state)
             IDLE    :    next_state = in ? IDLE : START;
             START    :    next_state = DATA;
-            DATA    :    next_state = (count ** 8) ? (in ? STOP : ERROR) : DATA;
+            DATA    :    next_state = (count == 8) ? (in ? STOP : ERROR) : DATA;
             STOP    :    next_state = in ? IDLE : START;
             ERROR    :    next_state = in ? IDLE : ERROR;
         endcase

@@ -26,6 +26,6 @@ module top_module(
     end
 
     // Output logic
-    assign out = (state ** B);
+    assign out = (state == B);
 
 endmodule

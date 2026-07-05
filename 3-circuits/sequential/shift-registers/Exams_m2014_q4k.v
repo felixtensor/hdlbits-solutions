@@ -19,7 +19,7 @@ module dffu (
     input clk,
     input reset,
     input d_in,
-    output q_out
+    output reg q_out
 );
     always @ (posedge clk) begin
         if (!reset)

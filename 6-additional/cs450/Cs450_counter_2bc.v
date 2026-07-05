@@ -15,7 +15,7 @@ module top_module(
     input areset,
     input train_valid,
     input train_taken,
-    output [1:0] state
+    output reg [1:0] state
 );
     localparam SNT = 2'b00;    // Strongly Not Taken
     localparam WNT = 2'b01;    // Weakly Not Taken
@@ -27,9 +27,9 @@ module top_module(
             state <= WNT;                        // reset to weakly not-taken
         else if (train_valid) begin
             if (train_taken)
-                state <= (state ** ST) ? ST : (state + 2'b1);   // saturating increment
+                state <= (state == ST) ? ST : (state + 2'b1);   // saturating increment
             else
-                state <= (state ** SNT) ? SNT : (state - 2'b1); // saturating decrement
+                state <= (state == SNT) ? SNT : (state - 2'b1); // saturating decrement
         end
     end
 endmodule

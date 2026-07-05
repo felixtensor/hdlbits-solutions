@@ -16,8 +16,8 @@ module top_module (
     output [2:0] c_enable
 );
     wire [3:0] ones, tens, hundreds;
-    assign c_enable = {ones ** 4'd9 && tens ** 4'd9, ones ** 4'd9, 1'b1};
-    assign OneHertz = (ones ** 4'd9 && tens ** 4'd9 && hundreds ** 4'd9);
+    assign c_enable = {ones == 4'd9 && tens == 4'd9, ones == 4'd9, 1'b1};
+    assign OneHertz = (ones == 4'd9 && tens == 4'd9 && hundreds == 4'd9);
     bcdcount counter0 (clk, reset, c_enable[0], ones);      // always counting
     bcdcount counter1 (clk, reset, c_enable[1], tens);      // enabled at ones=9
     bcdcount counter2 (clk, reset, c_enable[2], hundreds);  // enabled at ones=9 & tens=9

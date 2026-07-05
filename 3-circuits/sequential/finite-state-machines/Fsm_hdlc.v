@@ -39,8 +39,8 @@ module top_module(
     end
 
     // State output logic
-    assign disc = (state ** DISCARD);
-    assign flag = (state ** FLAG);
-    assign err = (state ** ERROR);
+    assign disc = (state == DISCARD);
+    assign flag = (state == FLAG);
+    assign err = (state == ERROR);
 
 endmodule

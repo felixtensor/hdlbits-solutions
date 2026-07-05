@@ -13,7 +13,7 @@ module top_module(
 
     input predict_valid,
     input predict_taken,
-    output [31:0] predict_history,
+    output reg [31:0] predict_history,
 
     input train_mispredicted,
     input train_taken,

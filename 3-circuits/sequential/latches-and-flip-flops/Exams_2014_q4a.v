@@ -3,7 +3,7 @@
 module top_module (
     input clk,
     input w, R, E, L,
-    output Q
+    output reg Q
 );
     wire [1:0] temp;
     assign temp[0] = E ? w : Q;

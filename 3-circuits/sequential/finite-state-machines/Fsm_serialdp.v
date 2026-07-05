@@ -17,7 +17,8 @@ output done
 reg[2:0] state,next_state;
 reg[3:0] count;
 reg[7:0] out;
-wire odd,start;
+wire odd;
+reg start;
 reg check;
 
 parity parity_inst(.clk(clk), .reset(reset|start), .in(in), .odd(odd));
@@ -28,7 +29,7 @@ always @ (*) begin
     case (state)
         IDLE    :   begin next_state = in? IDLE : START; start = 1; end  // wait for start bit (0)
         START   :   next_state = DATA;                                    // begin receiving data
-        DATA    :   next_state = (count**7) ? CHECK : DATA;               // receive 8 bits, then check parity
+        DATA    :   next_state = (count==7) ? CHECK : DATA;               // receive 8 bits, then check parity
         CHECK   :   next_state = in ? STOP : ERROR;                       // check stop bit; parity is tracked separately
         STOP    :   begin next_state = in ? IDLE : START; start = 1; end  // stop bit received → done, or next frame
         ERROR   :   next_state = in ? IDLE : ERROR;                       // wait for idle before retry
@@ -74,7 +75,7 @@ always @ (posedge clk) begin
         endcase
 end
 
-assign done = check & (state ** STOP);    // done = correct parity AND accepted stop bit
+assign done = check & (state == STOP);    // done = correct parity AND accepted stop bit
 assign out_byte = out;
 
 endmodule

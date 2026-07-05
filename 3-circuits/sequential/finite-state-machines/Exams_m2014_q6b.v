@@ -24,5 +24,5 @@ module top_module (
         endcase
     end
 
-    assign Y2 = (next_state ** C || next_state ** D);
+    assign Y2 = (next_state == C || next_state == D);
 endmodule

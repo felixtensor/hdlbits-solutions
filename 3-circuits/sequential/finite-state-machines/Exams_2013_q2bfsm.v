@@ -45,6 +45,6 @@ module top_module (
             state <= next_state;
     end
 
-    assign f = (state ** OUT);                                  // f=1 only in OUT state
-    assign g = (state ** S4 | state ** S5 || state ** PONE);   // g=1 in S4, S5, or PONE
+    assign f = (state == OUT);                                  // f=1 only in OUT state
+    assign g = (state == S4 | state == S5 || state == PONE);   // g=1 in S4, S5, or PONE
 endmodule

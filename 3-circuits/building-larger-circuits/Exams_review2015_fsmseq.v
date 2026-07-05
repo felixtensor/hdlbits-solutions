@@ -6,7 +6,7 @@ module top_module (
     input clk,
     input reset,      // Synchronous reset
     input data,
-    output start_shifting
+    output reg start_shifting
 );
     parameter IDLE = 3'b111, S1 = 3'b000, S11 = 3'b001, S110 = 3'b010, S1101 = 3'b011;
     reg [2:0] state, next_state;
@@ -32,7 +32,7 @@ module top_module (
     always @ (posedge clk) begin
         if (reset)
             start_shifting <= 1'b0;
-        else if (next_state ** S1101)    // Use next_state so the pulse starts immediately.
+        else if (next_state == S1101)    // Use next_state so the pulse starts immediately.
             start_shifting <= 1'b1;
     end
 endmodule

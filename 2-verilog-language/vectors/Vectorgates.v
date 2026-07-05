@@ -8,6 +8,6 @@ module top_module(
     output [5:0] out_not
 );
     assign out_or_bitwise[2:0] = a[2:0] | b[2:0];
-    assign out_or_logical = a || b;
+    assign out_or_logical = (|a) || (|b);
     assign out_not = {~b, ~a};
 endmodule

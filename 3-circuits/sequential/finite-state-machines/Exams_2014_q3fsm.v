@@ -34,11 +34,11 @@ module top_module (
     always @ (posedge clk) begin
         if (reset)
             count <= 2'b0;
-        else if (state ** B)
+        else if (state == B)
             count <= w;
-        else if (state ** B1 || state ** B2)
+        else if (state == B1 || state == B2)
             count <= count + w;
     end
 
-    assign z = (state ** B && count ** 2) ? 1'b1 : 1'b0;
+    assign z = (state == B && count == 2) ? 1'b1 : 1'b0;
 endmodule

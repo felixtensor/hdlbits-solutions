@@ -34,7 +34,7 @@ module top_module(
     end
 
     // Output logic
-    assign walk_left = (state ** LEFT);
-    assign walk_right = (state ** RIGHT);
-    assign aaah = (state ** FALL_L || state ** FALL_R);
+    assign walk_left = (state == LEFT);
+    assign walk_right = (state == RIGHT);
+    assign aaah = (state == FALL_L || state == FALL_R);
 endmodule

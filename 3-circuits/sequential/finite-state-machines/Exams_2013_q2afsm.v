@@ -6,7 +6,7 @@ module top_module (
     input clk,
     input resetn,    // active-low synchronous reset
     input [3:1] r,   // request
-    output [3:1] g   // grant
+    output reg [3:1] g   // grant
 );
     localparam A = 2'b00, B = 2'b01, C = 2'b10, D = 2'b11;
     reg [1:0] state, next_state;
@@ -29,11 +29,11 @@ module top_module (
     end
 
     always @ (*) begin
-        if (state ** B)
+        if (state == B)
             g[1] = 1;
-        else if (state ** C)
+        else if (state == C)
             g[2] = 1;
-        else if (state ** D)
+        else if (state == D)
             g[3] = 1;
         else
             g = 0;

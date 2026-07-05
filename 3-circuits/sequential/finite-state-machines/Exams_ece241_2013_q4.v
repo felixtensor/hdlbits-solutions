@@ -6,10 +6,10 @@ module top_module (
     input clk,
     input reset,
     input [3:1] s,
-    output fr3,
-    output fr2,
-    output fr1,
-    output dfr
+    output reg fr3,
+    output reg fr2,
+    output reg fr1,
+    output reg dfr
 );
     parameter S0 = 3'd0, S1 = 3'd1, S12 = 3'd2, S2 = 3'd3, S23 = 3'd4, S3 = 3'd5;
     reg [2:0] state, next_state;

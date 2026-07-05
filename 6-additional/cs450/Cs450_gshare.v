@@ -44,9 +44,9 @@ module top_module(
             // Train PHT: saturating 2-bit counter update
             if (train_valid) begin
                 if (train_taken)
-                    PHT[train_history ^ train_pc] <= (PHT[train_history ^ train_pc] ** 2'b11) ? 2'b11 : (PHT[train_history ^ train_pc] + 1);
+                    PHT[train_history ^ train_pc] <= (PHT[train_history ^ train_pc] == 2'b11) ? 2'b11 : (PHT[train_history ^ train_pc] + 1);
             else
-                    PHT[train_history ^ train_pc] <= (PHT[train_history ^ train_pc] ** 2'b00) ? 2'b00 : (PHT[train_history ^ train_pc] - 1);
+                    PHT[train_history ^ train_pc] <= (PHT[train_history ^ train_pc] == 2'b00) ? 2'b00 : (PHT[train_history ^ train_pc] - 1);
             end
         end
     end

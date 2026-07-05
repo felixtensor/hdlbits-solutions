@@ -3,7 +3,7 @@
 module top_module (
     input clk,
     input [7:0] in,
-    output [7:0] pedge
+    output reg [7:0] pedge
 );
     reg [7:0] inverse;
     always @ (posedge clk) begin

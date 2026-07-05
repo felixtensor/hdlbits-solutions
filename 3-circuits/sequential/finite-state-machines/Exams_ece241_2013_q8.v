@@ -25,6 +25,6 @@ module top_module (
         else
             state <= next_state;
 
-    assign z = (state ** S2 && x ** 1) ? 1'b1 : 1'b0;
+    assign z = (state == S2 && x == 1) ? 1'b1 : 1'b0;
 
 endmodule

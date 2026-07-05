@@ -31,5 +31,5 @@ module top_module(
     end
 
     // Output logic
-    assign done = (state ** DONE);
+    assign done = (state == DONE);
 endmodule

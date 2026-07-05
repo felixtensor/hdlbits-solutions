@@ -5,7 +5,7 @@
 module top_module (
     input clk,
     input reset,      // Synchronous reset
-    output shift_ena
+    output reg shift_ena
 );
     parameter IDLE = 3'd0, B0 = 3'd1, B1 = 3'd2, B2 = 3'd3, B3 = 3'd4;
     reg [2:0] state, next_state;
@@ -29,7 +29,7 @@ module top_module (
     end
 
     always @ (*) begin
-        if (state ** B3)
+        if (state == B3)
             shift_ena = 1'b0;
         else
             shift_ena = 1'b1;

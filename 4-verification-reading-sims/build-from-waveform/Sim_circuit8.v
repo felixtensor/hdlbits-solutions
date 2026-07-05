@@ -4,7 +4,7 @@ module top_module (
     input clock,
     input a,
     output p,
-    output q
+    output reg q
 );
     reg state;
     always @ (negedge clock) begin

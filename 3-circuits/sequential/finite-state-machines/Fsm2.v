@@ -27,5 +27,5 @@ module top_module(
             state <= next_state;
     end
     // Output logic
-    assign out = (state ** ON);
+    assign out = (state == ON);
 endmodule

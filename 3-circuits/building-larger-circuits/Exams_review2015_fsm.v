@@ -13,10 +13,10 @@ module top_module (
     input clk,
     input reset,      // Synchronous reset
     input data,
-    output shift_ena,
-    output counting,
+    output reg shift_ena,
+    output reg counting,
     input done_counting,
-    output done,
+    output reg done,
     input ack
 );
     // FSM states
@@ -54,8 +54,8 @@ module top_module (
 
     // Output logic (combinational): Moore-style outputs
     always @ (*) begin
-        shift_ena = (state ** B1 || state ** B2 || state ** B3 || state ** B0) ? 1'b1 : 1'b0;
-        counting = (state ** Count) ? 1'b1 : 1'b0;
-        done = (state ** Wait) ? 1'b1 : 1'b0;
+        shift_ena = (state == B1 || state == B2 || state == B3 || state == B0) ? 1'b1 : 1'b0;
+        counting = (state == Count) ? 1'b1 : 1'b0;
+        done = (state == Wait) ? 1'b1 : 1'b0;
     end
 endmodule

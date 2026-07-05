@@ -17,15 +17,10 @@ module top_module(
     output [31:0] sum
 );
     wire cout0;
-    wire [15:0] cout1, cout2;
-    add16 add0 (a[15:0], b[15:0], 1'b0, sum[15:0], cout0);           // lower 16 bits
-    add16 add1 (a[31:16], b[31:16], 1'b0, cout1[15:0]);               // upper 16 bits, cin=0
-    add16 add2 (a[31:16], b[31:16], 1'b1, cout2[15:0]);               // upper 16 bits, cin=1
+    wire [15:0] sum0, sum1;
+    add16 add0 (.a(a[15:0]), .b(b[15:0]), .cin(1'b0), .sum(sum[15:0]), .cout(cout0));
+    add16 add1 (.a(a[31:16]), .b(b[31:16]), .cin(1'b0), .sum(sum0), .cout());
+    add16 add2 (.a(a[31:16]), .b(b[31:16]), .cin(1'b1), .sum(sum1), .cout());
 
-    always @ (*) begin
-        case(cout0)
-            1'b0 : sum[31:16] <= cout1[15:0];  // no carry → use cin=0 result
-            2'b1 : sum[31:16] <= cout2[15:0];  // carry → use cin=1 result
-        endcase
-    end
+    assign sum[31:16] = cout0 ? sum1 : sum0;
 endmodule

@@ -1,0 +1,6 @@
+Checks:
+    -*,
+    synthesis-loop-before-reset-check,
+    synthesis-undriven-range,
+    synthesis-unused-sensitive-signal,
+    synthesis-cast-signed-index

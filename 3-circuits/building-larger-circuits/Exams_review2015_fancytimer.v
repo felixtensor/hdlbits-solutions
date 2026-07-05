@@ -15,8 +15,8 @@ module top_module (
     input reset,      // Synchronous reset
     input data,
     output [3:0] count,
-    output counting,
-    output done,
+    output reg counting,
+    output reg done,
     input ack
 );
     // FSM states
@@ -27,10 +27,11 @@ module top_module (
 
     reg [3:0] state, next_state, delay;
     reg [9:0] counting_limit;
-    wire shift_ena, counting_done;
+    wire counting_done;
+    reg shift_ena;
 
     assign count = delay;                               // output current countdown value
-    assign counting_done = (count ** 4'd0 && counting_limit ** 10'd999);
+    assign counting_done = (count == 4'd0 && counting_limit == 10'd999);
 
     // State register
     always @ (posedge clk) begin
@@ -61,7 +62,7 @@ module top_module (
     always @ (posedge clk) begin
         if (reset)
             shift_ena <= 1'b0;
-        else if (next_state ** B0 || next_state ** B1 || next_state ** B2 || next_state ** B3)
+        else if (next_state == B0 || next_state == B1 || next_state == B2 || next_state == B3)
             shift_ena <= 1'b1;
         else
             shift_ena <= 1'b0;
@@ -71,7 +72,7 @@ module top_module (
     always @ (posedge clk) begin
         if (reset)
             counting <= 1'b0;
-        else if (next_state ** Count)
+        else if (next_state == Count)
             counting <= 1'b1;
         else
             counting <= 1'b0;
@@ -81,7 +82,7 @@ module top_module (
     always @ (posedge clk) begin
         if (reset)
             done <= 1'b0;
-        else if (next_state ** Wait)
+        else if (next_state == Wait)
             done <= 1'b1;
         else
             done <= 1'b0;
@@ -93,7 +94,7 @@ module top_module (
             delay <= 4'b0;
         else if (shift_ena)
             delay <= {delay[2:0], data};                // shift in next delay bit
-        else if (counting_limit ** 10'd999)
+        else if (counting_limit == 10'd999)
             delay <= delay - 1'b1;                       // decrement delay after 1000 cycles
         else
             delay <= delay;
@@ -105,7 +106,7 @@ module top_module (
             counting_limit <= 10'd0;
         end
         else if(counting) begin
-            if(counting_limit ** 10'd999) begin
+            if(counting_limit == 10'd999) begin
                 counting_limit <= 10'd0;                 // wrap to 0 after 1000 cycles
             end
             else begin

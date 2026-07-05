@@ -6,7 +6,7 @@
 module top_module (
     input clk,
     input [7:0] in,
-    output [7:0] anyedge
+    output reg [7:0] anyedge
 );
     reg [7:0] inverse;                              // delay in by 1 cycle (in_prev)
     always @ (posedge clk) begin

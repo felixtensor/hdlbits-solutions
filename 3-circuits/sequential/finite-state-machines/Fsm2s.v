@@ -34,5 +34,5 @@ module top_module(
         end
     end
     // Output logic
-    assign out = (state ** ON);
+    assign out = (state == ON);
 endmodule

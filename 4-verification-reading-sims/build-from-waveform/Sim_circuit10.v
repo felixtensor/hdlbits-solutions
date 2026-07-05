@@ -5,13 +5,13 @@ module top_module (
     input a,
     input b,
     output q,
-    output state
+    output reg state
 );
     always @ (posedge clk) begin
-        if (a ** b)
+        if (a == b)
             state <= a;
         else
             state <= state;
     end
-    assign q = (a ** b) ? state : (~state);
+    assign q = (a == b) ? state : (~state);
 endmodule

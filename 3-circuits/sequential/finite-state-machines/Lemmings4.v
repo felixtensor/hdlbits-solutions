@@ -9,10 +9,10 @@ module top_module(
     input bump_right,
     input ground,
     input dig,
-    output walk_left,
-    output walk_right,
-    output aaah,
-    output digging
+    output reg walk_left,
+    output reg walk_right,
+    output reg aaah,
+    output reg digging
 );
     // Direction is encoded in paired walking, falling, and digging states.
     parameter LEFT = 0, RIGHT = 1, FALL_L = 2, FALL_R = 3, DIG_L = 4, DIG_R = 5, SPLAT = 6;
@@ -38,7 +38,7 @@ module top_module(
             state <= LEFT;
         else begin
             state <= next_state;
-            threshold <= (state ** FALL_L || state ** FALL_R) ? (threshold + 1) : 0;
+            threshold <= (state == FALL_L || state == FALL_R) ? (threshold + 1) : 0;
         end
     end
 
