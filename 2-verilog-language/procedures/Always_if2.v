@@ -6,8 +6,8 @@ module top_module (
     output reg shut_off_computer,
     input      arrived,
     input      gas_tank_empty,
-    output reg keep_driving  ); //
-
+    output reg keep_driving
+);
     always @(*) begin
         if (cpu_overheated)
            shut_off_computer = 1;

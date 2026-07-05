@@ -5,8 +5,8 @@ module top_module(
     input [9:0] state,
     output [9:0] next_state,
     output out1,
-    output out2);
-
+    output out2
+);
     assign next_state[9] = state[6] & ~in;
     assign next_state[8] = state[5] & ~in;
     assign next_state[7] = state[6] & in | state[7] & in;

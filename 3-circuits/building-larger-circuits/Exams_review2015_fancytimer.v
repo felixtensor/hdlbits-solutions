@@ -17,8 +17,8 @@ module top_module (
     output [3:0] count,
     output counting,
     output done,
-    input ack );
-
+    input ack
+);
     // FSM states
     localparam S = 0, S1 = 1, S11 = 2, S110 = 3;     // sequence detection: "1101"
     localparam B0 = 4, B1 = 5, B2 = 6, B3 = 7;       // shift in 4-bit delay value
@@ -43,17 +43,17 @@ module top_module (
     // Next-state logic
     always @ (*) begin
         case (state)
-        	S		:	next_state = data ? S1 : S;
-            S1		:	next_state = data ? S11 : S;
-            S11		:	next_state = data ? S11 : S110;
-            S110	:	next_state = data ? B0 : S;
-            B0		:	next_state = B1;
-            B1		:	next_state = B2;
-            B2		:	next_state = B3;
-            B3		:	next_state = Count;
-            Count	:	next_state = counting_done ? Wait : Count;
-            Wait	:	next_state = ack ? S : Wait;
-            default	:	next_state = S;
+            S        :    next_state = data ? S1 : S;
+            S1        :    next_state = data ? S11 : S;
+            S11        :    next_state = data ? S11 : S110;
+            S110    :    next_state = data ? B0 : S;
+            B0        :    next_state = B1;
+            B1        :    next_state = B2;
+            B2        :    next_state = B3;
+            B3        :    next_state = Count;
+            Count    :    next_state = counting_done ? Wait : Count;
+            Wait    :    next_state = ack ? S : Wait;
+            default    :    next_state = S;
         endcase
     end
 
@@ -113,7 +113,7 @@ module top_module (
             end
         end
         else begin
-        	counting_limit <= counting_limit;
+            counting_limit <= counting_limit;
         end
     end
 

@@ -1,10 +1,11 @@
 // HDLBits: Bugs_case  —  https://hdlbits.01xz.net/wiki/Bugs_case
+// PS/2 keyboard scan-code decoder for digits 0-9. Invalid codes clear valid.
 
 module top_module (
     input [7:0] code,
     output reg [3:0] out,
-    output reg valid);//
-
+    output reg valid
+);
     always @(*) begin
         valid = 1;
         case (code)

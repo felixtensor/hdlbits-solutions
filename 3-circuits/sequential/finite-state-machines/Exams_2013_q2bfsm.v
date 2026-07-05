@@ -25,15 +25,15 @@ module top_module (
     // Next-state logic
     always @ (*) begin
         case (state)
-            IDLE	:	next_state = OUT;
-            S1		:	next_state = x ? S2 : S1;       // wait for x=1
-            S2		:	next_state = x ? S2 : S3;       // wait for x=0
-            S3		:	next_state = x ? S4 : S1;       // x=1 → go check y; x=0 → restart
-            S4		:	next_state = y ? PONE : S5;     // check y: 1 → permanent g=1
-            S5		:	next_state = y ? PONE : PZERO;  // check y again: 1 → g=1, 0 → g=0
-            PONE	:	next_state = PONE;               // terminal: g=1 forever
-            PZERO	:	next_state = PZERO;              // terminal: g=0 forever
-            OUT		:	next_state = S1;
+            IDLE    :    next_state = OUT;
+            S1        :    next_state = x ? S2 : S1;       // wait for x=1
+            S2        :    next_state = x ? S2 : S3;       // wait for x=0
+            S3        :    next_state = x ? S4 : S1;       // x=1 → go check y; x=0 → restart
+            S4        :    next_state = y ? PONE : S5;     // check y: 1 → permanent g=1
+            S5        :    next_state = y ? PONE : PZERO;  // check y again: 1 → g=1, 0 → g=0
+            PONE    :    next_state = PONE;               // terminal: g=1 forever
+            PZERO    :    next_state = PZERO;              // terminal: g=0 forever
+            OUT        :    next_state = S1;
         endcase
     end
 

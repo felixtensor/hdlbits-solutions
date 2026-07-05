@@ -1,10 +1,9 @@
 // HDLBits: Tb/tb1  —  https://hdlbits.01xz.net/wiki/Tb/tb1
 
-module top_module ( output reg A, output reg B );//
-
+module top_module ( output reg A, output reg B );
     // generate input patterns here
     initial begin
-		A <= 0;
+        A <= 0;
         B <= 0;
         #10 A <= ~A;
         #5  B <= ~B;

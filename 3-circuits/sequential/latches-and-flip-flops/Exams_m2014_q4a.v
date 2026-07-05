@@ -3,7 +3,8 @@
 module top_module (
     input d,
     input ena,
-    output q);
+    output q
+);
     always@ (d or ena) begin
         if (ena)
             q <= d;

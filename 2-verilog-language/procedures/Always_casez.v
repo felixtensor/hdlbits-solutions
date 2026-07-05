@@ -6,8 +6,8 @@
 // synthesis verilog_input_version verilog_2001
 module top_module (
     input [7:0] in,
-    output reg [2:0] pos  );
-
+    output reg [2:0] pos
+);
     always @(*) begin
         casez (in)
             8'bzzzzzzz1 : pos = 3'h0;   // bit 0 is 1 (highest priority, LSB first)

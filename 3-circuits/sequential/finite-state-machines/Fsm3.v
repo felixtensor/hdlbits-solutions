@@ -1,20 +1,21 @@
 // HDLBits: Fsm3  —  https://hdlbits.01xz.net/wiki/Fsm3
+// Four-state sequence FSM with asynchronous reset. Output is high only in D.
 
 module top_module(
     input clk,
     input in,
     input areset,
-    output out); //
-
+    output out
+);
     parameter A = 2'b00, B = 2'b01, C = 2'b10, D = 2'b11;
     reg [1:0] state, next_state;
     // State transition logic
     always @ (*) begin
         case (state)
-        	A	:	next_state = in ? B : A;
-            B	:	next_state = in ? B : C;
-            C	:	next_state = in ? D : A;
-            D	:	next_state = in ? B : C;
+            A    :    next_state = in ? B : A;
+            B    :    next_state = in ? B : C;
+            C    :    next_state = in ? D : A;
+            D    :    next_state = in ? B : C;
         endcase
     end
     // State flip-flops with asynchronous reset

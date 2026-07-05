@@ -2,6 +2,7 @@
 
 module top_module(
     input a, b, sel,
-    output out );
+    output out
+);
     assign out = sel != 0 ? b : a;
 endmodule

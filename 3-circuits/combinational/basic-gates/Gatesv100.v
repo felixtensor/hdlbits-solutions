@@ -9,8 +9,8 @@ module top_module(
     input [99:0] in,
     output [98:0] out_both,
     output [99:1] out_any,
-    output [99:0] out_different );
-
+    output [99:0] out_different
+);
     assign out_both = in[98:0] & in[99:1];                     // each bit AND its left neighbor
     assign out_any = in[99:1] | in[98:0];                      // each bit OR its right neighbor
     assign out_different = in ^ {in[0], in[99:1]};             // XOR with right-shifted self (wrap-around)

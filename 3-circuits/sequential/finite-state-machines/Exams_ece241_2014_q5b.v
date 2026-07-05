@@ -1,4 +1,6 @@
 // HDLBits: Exams/ece241_2014_q5b  —  https://hdlbits.01xz.net/wiki/Exams/ece241_2014_q5b
+// Two-state FSM with asynchronous reset. Before the first x=1, z follows x;
+// after that transition, z follows ~x.
 
 module top_module (
     input clk,
@@ -11,9 +13,9 @@ module top_module (
 
     always @ (*) begin
         case (state)
-        	A		:	next_state = x ? B : A;
-            B		:	next_state = B;
-            default : 	next_state = A;
+            A        :    next_state = x ? B : A;
+            B        :    next_state = B;
+            default :     next_state = A;
         endcase
     end
 

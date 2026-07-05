@@ -1,4 +1,6 @@
 // HDLBits: Exams/ece241_2014_q5a  —  https://hdlbits.01xz.net/wiki/Exams/ece241_2014_q5a
+// Three-state FSM with registered output z. After the first x=1 pulse, z is
+// high for one cycle, then follows the inverse of x in the terminal state.
 
 module top_module (
     input clk,
@@ -11,10 +13,10 @@ module top_module (
 
     always @ (*) begin
         case (state)
-        	S0		:	next_state = x ? S1 : S0;
-            S1		:	next_state = S2;
-            S2		:	next_state = S2;
-            default : 	next_state = S0;
+            S0        :    next_state = x ? S1 : S0;
+            S1        :    next_state = S2;
+            S2        :    next_state = S2;
+            default :     next_state = S0;
         endcase
     end
 
@@ -30,9 +32,9 @@ module top_module (
             z <= 1'b0;
         else
             case (next_state)
-                S0	:	z <= 1'b0;
-                S1	:	z <= 1'b1;
-                S2	:	z <= ~x;
+                S0    :    z <= 1'b0;
+                S1    :    z <= 1'b1;
+                S2    :    z <= ~x;
             endcase
     end
 endmodule

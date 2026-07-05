@@ -7,7 +7,7 @@ module top_module (
 );
     reg [7:0] inverse;
     always @ (posedge clk) begin
-    	inverse <= in;
+        inverse <= in;
         pedge <= in & ~inverse;
     end
 endmodule

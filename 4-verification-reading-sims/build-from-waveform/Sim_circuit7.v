@@ -3,8 +3,9 @@
 module top_module (
     input clk,
     input a,
-    output q );
+    output q
+);
     always @ (posedge clk) begin
-    	q <= ~a;
+        q <= ~a;
     end
 endmodule

@@ -1,4 +1,6 @@
 // HDLBits: Exams/review2015_fsmonehot  —  https://hdlbits.01xz.net/wiki/Exams/review2015_fsmonehot
+// One-hot next-state equations for the sequence-detection timer controller.
+// The state input is already one-hot; this module derives selected next bits.
 
 module top_module(
     input d,
@@ -14,8 +16,7 @@ module top_module(
     output counting,
     output shift_ena
 );
-
-    // You may use these parameters to access state bits using e.g., state[B2] instead of state[6].
+    // State bit indexes for the one-hot encoded current and next state.
     parameter S=0, S1=1, S11=2, S110=3, B0=4, B1=5, B2=6, B3=7, Count=8, Wait=9;
     reg [9:0] next_state;
 

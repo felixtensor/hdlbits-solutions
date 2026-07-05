@@ -2,11 +2,11 @@
 
 module top_module ();
     reg clk;
- 	initial begin
+     initial begin
         clk = 0;
-    	forever begin
-    	#5 clk = ~clk;
- 		end
+        forever begin
+        #5 clk = ~clk;
+         end
     end
     dut dut_0 (clk);
 endmodule

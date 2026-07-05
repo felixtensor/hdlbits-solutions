@@ -8,8 +8,8 @@ module top_module (
     input [15:0] a, b,
     input cin,
     output cout,
-    output [15:0] sum );
-
+    output [15:0] sum
+);
     wire [3:0] temp;                                              // carry chain between digits
     bcd_fadd bcdd0 (a[3:0], b[3:0], cin, temp[0], sum[3:0]);     // ones digit
     bcd_fadd bcdd1 (a[7:4], b[7:4], temp[0], temp[1], sum[7:4]); // tens digit

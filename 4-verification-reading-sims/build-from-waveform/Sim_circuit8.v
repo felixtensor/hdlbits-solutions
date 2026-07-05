@@ -4,13 +4,14 @@ module top_module (
     input clock,
     input a,
     output p,
-    output q );
-	reg state;
+    output q
+);
+    reg state;
     always @ (negedge clock) begin
-    	state <= a;
+        state <= a;
     end
     always @ (negedge clock) begin
-    	q <= a;
+        q <= a;
     end
     assign p = clock ? a : state;
 endmodule

@@ -7,10 +7,11 @@ module top_module(
     input c,
     input d,
     output out,
-    output out_n   );
-	wire firwire;
+    output out_n
+);
+    wire firwire;
     wire secwire;
-	assign firwire = a & b;
+    assign firwire = a & b;
     assign secwire = c & d;
     assign out = firwire | secwire;
     assign out_n = ~out;

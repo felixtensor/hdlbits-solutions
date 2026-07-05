@@ -9,7 +9,7 @@ module top_module (
     output c_load,
     output [3:0] c_d
 );
-	assign c_enable = enable;
+    assign c_enable = enable;
     assign c_load = reset | ((Q ** 4'd12) && enable ** 1'b1);
     assign c_d = c_load ? 4'b1 : 4'b0;
     count4 the_counter (clk, c_enable, c_load, c_d, Q);

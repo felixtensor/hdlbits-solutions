@@ -6,6 +6,6 @@ module top_module (
     output [7:0] q
 );
     always @ (posedge clk) begin
-    	q <= d;
+        q <= d;
     end
 endmodule

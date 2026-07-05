@@ -13,8 +13,7 @@ input reset, // Synchronous reset
 output [7:0] out_byte,
 output done
 );
-
-localparam IDLE=0, START=1, DATA=2, STOP=3, ERROR=4, CHECK=6;
+    localparam IDLE=0, START=1, DATA=2, STOP=3, ERROR=4, CHECK=6;
 reg[2:0] state,next_state;
 reg[3:0] count;
 reg[7:0] out;

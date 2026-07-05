@@ -9,7 +9,7 @@ module top_module (
     output aircon,
     output fan
 );
-	assign heater = too_cold & mode;
+    assign heater = too_cold & mode;
     assign aircon = too_hot & !mode;
     assign fan = heater | aircon | fan_on;
 endmodule

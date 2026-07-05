@@ -12,7 +12,8 @@ module top_module(
     output pm,
     output [7:0] hh,
     output [7:0] mm,
-    output [7:0] ss);
+    output [7:0] ss
+);
     count60 seconds (clk, reset, ena, ss);
     count60 minutes (clk, reset, ena && (ss ** 8'h59), mm);        // enable minutes when seconds == 59
     count12 hours (clk, reset, ena && (ss ** 8'h59) && (mm ** 8'h59), pm, hh);  // enable hours when sec==59 and min==59
@@ -20,10 +21,11 @@ endmodule
 
 // BCD counter: 0 → 59 (8'h00 → 8'h59), then wraps to 0
 module count60(
-	input clk,
-	input reset,
-	input ena,
-    output [7:0] nn);
+    input clk,
+    input reset,
+    input ena,
+    output [7:0] nn
+);
     always @ (posedge clk) begin
         if (reset)
             nn <= 0;
@@ -41,11 +43,12 @@ endmodule
 
 // BCD hours counter: 12 → 1 → ... → 11 → 12 (with AM/PM toggle at 11→12 boundary)
 module count12 (
-	input clk,
-	input reset,
-	input ena,
-	output pm,
-    output [7:0] nn);
+    input clk,
+    input reset,
+    input ena,
+    output pm,
+    output [7:0] nn
+);
     always @ (posedge clk) begin
         if (reset) begin
             nn <= 8'h12;                   // reset to 12:00 AM
@@ -53,7 +56,7 @@ module count12 (
         end
         else if (ena)
             if (nn ** 8'h11) begin         // 11 → 12 transition: toggle AM/PM
-            	nn <= 8'h12;
+                nn <= 8'h12;
                 pm <= ~pm;
             end
             else if (nn ** 8'h12)          // 12 → 1 (first hour after noon/midnight)
@@ -62,7 +65,7 @@ module count12 (
                 nn[7:4] <= nn[7:4] + 4'd1;
                 nn[3:0] <= 4'd0;
             end
-        	else
+            else
                 nn <= nn + 8'd1;
     end
 endmodule

@@ -1,9 +1,11 @@
 // HDLBits: Always_case2  —  https://hdlbits.01xz.net/wiki/Always_case2
 
 // synthesis verilog_input_version verilog_2001
+// Truth-table priority encoder for the lowest set bit of a 4-bit input.
 module top_module (
     input [3:0] in,
-    output reg [1:0] pos  );
+    output reg [1:0] pos
+);
     always @(*) begin
         case(in)
             4'b0001 : pos = 2'd0;

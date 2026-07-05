@@ -17,9 +17,9 @@ module top_module(
     input train_taken,
     output [1:0] state
 );
-	localparam SNT = 2'b00;    // Strongly Not Taken
-	localparam WNT = 2'b01;    // Weakly Not Taken
-	localparam WT = 2'b10;     // Weakly Taken
+    localparam SNT = 2'b00;    // Strongly Not Taken
+    localparam WNT = 2'b01;    // Weakly Not Taken
+    localparam WT = 2'b10;     // Weakly Taken
     localparam ST = 2'b11;     // Strongly Taken
 
     always @ (posedge clk or posedge areset) begin

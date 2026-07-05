@@ -1,4 +1,6 @@
 // HDLBits: Lemmings2  —  https://hdlbits.01xz.net/wiki/Lemmings2
+// Lemmings controller with walking and falling states. Direction is preserved
+// while falling, then restored when ground is reached.
 
 module top_module(
     input clk,
@@ -8,19 +10,18 @@ module top_module(
     input ground,
     output walk_left,
     output walk_right,
-    output aaah );
-
-    // parameter LEFT=0, RIGHT=1, ...
+    output aaah
+);
     parameter LEFT = 0, RIGHT = 1, FALL_L = 2, FALL_R = 3;
     reg [1:0] state, next_state;
 
     always @(*) begin
         // State transition logic
         case (state)
-            LEFT	:	next_state = ground ? (bump_left ? RIGHT : LEFT) : FALL_L;
-            RIGHT	:	next_state = ground ? (bump_right ? LEFT : RIGHT) : FALL_R;
-            FALL_L	:	next_state = ground ? LEFT : FALL_L;
-            FALL_R	:	next_state = ground ? RIGHT : FALL_R;
+            LEFT    :    next_state = ground ? (bump_left ? RIGHT : LEFT) : FALL_L;
+            RIGHT    :    next_state = ground ? (bump_right ? LEFT : RIGHT) : FALL_R;
+            FALL_L    :    next_state = ground ? LEFT : FALL_L;
+            FALL_R    :    next_state = ground ? RIGHT : FALL_R;
         endcase
     end
 

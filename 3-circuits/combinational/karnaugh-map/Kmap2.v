@@ -5,6 +5,7 @@ module top_module(
     input b,
     input c,
     input d,
-    output out  );
-	assign out = a & c & d || ~a & b & c || ~ a & ~d || ~ b & ~ c;
+    output out
+);
+    assign out = a & c & d || ~a & b & c || ~ a & ~d || ~ b & ~ c;
 endmodule

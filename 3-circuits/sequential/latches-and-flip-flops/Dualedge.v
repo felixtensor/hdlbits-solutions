@@ -14,7 +14,7 @@ module top_module (
     input d,
     output q
 );
-	reg q_0;
+    reg q_0;
     reg q_1;
     always @ (posedge clk) begin
         q_0 = d ^ q_1;              // posedge: latch d using negedge latch state

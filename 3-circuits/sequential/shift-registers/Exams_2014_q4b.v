@@ -1,4 +1,6 @@
 // HDLBits: Exams/2014_q4b  —  https://hdlbits.01xz.net/wiki/Exams/2014_q4b
+// Four chained MUXDFF stages. KEY[1] selects load input R, KEY[2] enables
+// shifting through w, and KEY[0] clocks the chain.
 
 module top_module (
     input [3:0] SW,
@@ -13,11 +15,12 @@ endmodule
 
 module MUXDFF (
     input clk,
-	input w,
+    input w,
     input R,
     input E,
     input L,
-	output Q);
+    output Q
+);
     wire tmp;
     assign tmp = L ? R : (E ? w : Q);
     always @ (posedge clk) begin

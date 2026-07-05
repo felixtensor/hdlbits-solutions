@@ -5,8 +5,8 @@ module top_module (
     input b,
     input c,
     input d,
-    output q );//
-
+    output q
+);
     assign q = ~ (a ^ b ^ c ^ d);
 
 endmodule

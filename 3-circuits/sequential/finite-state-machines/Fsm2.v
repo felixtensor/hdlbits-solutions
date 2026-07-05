@@ -1,12 +1,13 @@
 // HDLBits: Fsm2  —  https://hdlbits.01xz.net/wiki/Fsm2
+// ON/OFF FSM with asynchronous reset. j turns the output on; k turns it off.
 
 module top_module(
     input clk,
     input areset,    // Asynchronous reset to OFF
     input j,
     input k,
-    output out); //
-
+    output out
+);
     parameter OFF=0, ON=1;
     reg state, next_state;
 
@@ -26,6 +27,5 @@ module top_module(
             state <= next_state;
     end
     // Output logic
-    // assign out = (state ** ...);
     assign out = (state ** ON);
 endmodule

@@ -11,8 +11,8 @@ module top_module (
     input [6:1] y,
     input w,
     output Y2,
-    output Y4);
-
+    output Y4
+);
     wire [5:0] next_state;
 
     // Next-state logic: each line = when does this state become active

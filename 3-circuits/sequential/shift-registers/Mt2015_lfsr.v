@@ -9,10 +9,10 @@
 //   LEDR[2]_{next} = LEDR[1] ^ LEDR[2]  (tap at position 1, XOR with MSB feedback)
 
 module top_module (
-	input [2:0] SW,      // R
-	input [1:0] KEY,     // L and clk
-	output [2:0] LEDR);  // Q
-
+    input [2:0] SW,      // R
+    input [1:0] KEY,     // L and clk
+    output [2:0] LEDR
+);
     always @ (posedge KEY[0]) begin
         LEDR[0] <= KEY[1] ? SW[0] : LEDR[2];                    // load SW[0] or shift from LEDR[2]
         LEDR[1] <= KEY[1] ? SW[1] : LEDR[0];                    // load SW[1] or shift from LEDR[0]

@@ -1,4 +1,5 @@
 // HDLBits: Exams/2014_q3bfsm  —  https://hdlbits.01xz.net/wiki/Exams/2014_q3bfsm
+// Five-state FSM implementation. Output z is asserted in states D and E.
 
 module top_module (
     input clk,
@@ -11,12 +12,12 @@ module top_module (
 
     always @ (*) begin
         case (state)
-        	A		:	next_state <= x ? B : A;
-            B		:	next_state <= x ? E : B;
-            C		:	next_state <= x ? B : C;
-            D		:	next_state <= x ? C : B;
-            E		:	next_state <= x ? E : D;
-            default	:	next_state <= A;
+            A        :    next_state <= x ? B : A;
+            B        :    next_state <= x ? E : B;
+            C        :    next_state <= x ? B : C;
+            D        :    next_state <= x ? C : B;
+            E        :    next_state <= x ? E : D;
+            default    :    next_state <= A;
         endcase
     end
 

@@ -26,7 +26,6 @@ module top_module(
     input [6:0] train_history,              // Restored GHR from mispredict checkpoint
     input [6:0] train_pc
 );
-
     reg [1:0] PHT[127:0];                   // Pattern History Table: 128 × 2-bit counters
     integer i;
 

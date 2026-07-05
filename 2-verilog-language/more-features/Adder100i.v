@@ -4,8 +4,8 @@ module top_module(
     input [99:0] a, b,
     input cin,
     output [99:0] cout,
-    output [99:0] sum );
-
+    output [99:0] sum
+);
     assign {cout[0], sum[0]} = a[0] + b[0] + cin;
     genvar i;
     generate
@@ -17,8 +17,10 @@ module top_module(
 
 endmodule
 
-module fadder100 (input A, B,
-                  input fcin,
-                  output Cout, Sum);
+module fadder100 (
+    input A, B,
+    input fcin,
+    output Cout, Sum
+);
     assign {Cout, Sum} = A + B + fcin;
 endmodule

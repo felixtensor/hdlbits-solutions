@@ -1,7 +1,7 @@
 // HDLBits: Tb/tff  —  https://hdlbits.01xz.net/wiki/Tb/tff
 
 module top_module ();
-	reg clk;
+    reg clk;
     reg reset;
     reg t;
     wire q;

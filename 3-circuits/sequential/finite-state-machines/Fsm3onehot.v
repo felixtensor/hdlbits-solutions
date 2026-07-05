@@ -4,8 +4,8 @@ module top_module(
     input in,
     input [3:0] state,
     output [3:0] next_state,
-    output out); //
-
+    output out
+);
     parameter A=0, B=1, C=2, D=3;
 
     // State transition logic: Derive an equation for each state flip-flop.

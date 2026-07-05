@@ -5,7 +5,8 @@ module top_module (
     input enable,
     input S,
     input A, B, C,
-    output Z );
+    output Z
+);
     reg [7:0] q;
     always @ (posedge clk) begin
         if (enable)

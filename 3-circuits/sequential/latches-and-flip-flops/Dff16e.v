@@ -14,7 +14,7 @@ module top_module (
             if (byteena[1])
                 q[15:8] <= d[15:8];
             if (byteena[0])
-            	q[7:0] <= d[7:0];
+                q[7:0] <= d[7:0];
         end
     end
 endmodule

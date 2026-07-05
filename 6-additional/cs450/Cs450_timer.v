@@ -1,10 +1,10 @@
 // HDLBits: Cs450/timer  —  https://hdlbits.01xz.net/wiki/Cs450/timer
 
 module top_module(
-	input clk,
-	input load,
-	input [9:0] data,
-	output tc
+    input clk,
+    input load,
+    input [9:0] data,
+    output tc
 );
     reg [9:0] counter;
 

@@ -7,8 +7,8 @@ module top_module(
     input [399:0] a, b,
     input cin,
     output cout,
-    output [399:0] sum );
-
+    output [399:0] sum
+);
     wire [399:0] out;    // carry chain uses out[0], out[4], ..., out[396]
 
     // LSB digit (a[3:0] + b[3:0]) with external cin

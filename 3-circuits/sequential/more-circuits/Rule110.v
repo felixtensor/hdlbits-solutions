@@ -13,10 +13,11 @@ module top_module(
     input clk,
     input load,
     input [511:0] data,
-    output [511:0] q );
+    output [511:0] q
+);
     always @ (posedge clk) begin
         if (load)
-        	q <= data;
+            q <= data;
         else begin
             q[0] <= q[0];                                        // left boundary: holds value
             q[511] <= (q[511] ^ q[510]) || q[510];               // right boundary with outside neighbor 0

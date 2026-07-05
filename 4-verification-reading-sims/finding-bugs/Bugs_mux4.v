@@ -6,8 +6,8 @@ module top_module (
     input [7:0] b,
     input [7:0] c,
     input [7:0] d,
-    output [7:0] out  ); //
-
+    output [7:0] out
+);
     wire [7:0] mux0, mux1;
     mux2 mux_0 ( sel[0],    a,    b, mux0 );
     mux2 mux_1 ( sel[0],    c,    d, mux1 );

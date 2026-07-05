@@ -1,6 +1,7 @@
 // HDLBits: Always_case  —  https://hdlbits.01xz.net/wiki/Always_case
 
 // synthesis verilog_input_version verilog_2001
+// 6-to-1 multiplexer implemented with a combinational case statement.
 module top_module (
     input [2:0] sel,
     input [3:0] data0,
@@ -9,9 +10,9 @@ module top_module (
     input [3:0] data3,
     input [3:0] data4,
     input [3:0] data5,
-    output reg [3:0] out   );//
-
-    always@(*) begin  // This is a combinational circuit
+    output reg [3:0] out
+);
+    always@(*) begin
         case(sel)
             3'b000 : out = data0;
             3'b001 : out = data1;

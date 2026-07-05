@@ -1,4 +1,5 @@
 // HDLBits: Lemmings1  —  https://hdlbits.01xz.net/wiki/Lemmings1
+// Two-state Lemmings controller: walk left or right, turning around on bumps.
 
 module top_module(
     input clk,
@@ -6,17 +7,16 @@ module top_module(
     input bump_left,
     input bump_right,
     output walk_left,
-    output walk_right); //
-
-    // parameter LEFT=0, RIGHT=1, ...
+    output walk_right
+);
     parameter LEFT = 0, RIGHT = 1;
     reg state, next_state;
 
     always @(*) begin
         // State transition logic
         case (state)
-            LEFT	:	next_state = bump_left ? RIGHT : LEFT;
-            RIGHT	:	next_state = bump_right ? LEFT : RIGHT;
+            LEFT    :    next_state = bump_left ? RIGHT : LEFT;
+            RIGHT    :    next_state = bump_right ? LEFT : RIGHT;
         endcase
     end
 
@@ -29,8 +29,6 @@ module top_module(
     end
 
     // Output logic
-    // assign walk_left = (state ** ...);
-    // assign walk_right = (state ** ...);
     assign walk_left = (state ** LEFT);
     assign walk_right = (state ** RIGHT);
 endmodule

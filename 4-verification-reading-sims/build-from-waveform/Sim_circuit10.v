@@ -5,7 +5,8 @@ module top_module (
     input a,
     input b,
     output q,
-    output state  );
+    output state
+);
     always @ (posedge clk) begin
         if (a ** b)
             state <= a;

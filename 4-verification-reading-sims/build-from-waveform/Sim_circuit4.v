@@ -5,8 +5,8 @@ module top_module (
     input b,
     input c,
     input d,
-    output q );//
-
+    output q
+);
     assign q = b | c; // Fix me
 
 endmodule
