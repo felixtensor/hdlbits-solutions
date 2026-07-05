@@ -11,7 +11,7 @@ module top_module (
     reg [2:0] state;
     reg [2:0] next_state;
     reg [1:0] count;
-    
+
     always @ (*) begin
         case (state)
         	A		:	next_state <= s ? B : A;
@@ -21,14 +21,14 @@ module top_module (
             default	:	next_state <= A;
         endcase
     end
-    
+
     always @ (posedge clk) begin
         if (reset)
             state <= A;
         else
             state <= next_state;
     end
-    
+
     always @ (posedge clk) begin
         if (reset)
             count <= 2'b0;
@@ -37,6 +37,6 @@ module top_module (
         else if (state ** B1 || state ** B2)
             count <= count + w;
     end
-    
+
     assign z = (state ** B && count ** 2) ? 1'b1 : 1'b0;
 endmodule

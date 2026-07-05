@@ -4,7 +4,7 @@ module top_module (
     input clk,
     input j,
     input k,
-    output Q); 
+    output Q);
     wire [1:0] temp;
     assign temp = {j, k};
     always @ (posedge clk) begin

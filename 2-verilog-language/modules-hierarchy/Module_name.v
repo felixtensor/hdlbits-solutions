@@ -1,8 +1,8 @@
 // HDLBits: Module_name  —  https://hdlbits.01xz.net/wiki/Module_name
 
-module top_module ( 
-    input a, 
-    input b, 
+module top_module (
+    input a,
+    input b,
     input c,
     input d,
     output out1,

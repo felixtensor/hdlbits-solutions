@@ -4,12 +4,12 @@ module top_module (
     input [3:1] y,
     input w,
     output Y2);
-	
+
     localparam A = 3'd0, B = 3'd1,
     		   C = 3'd2, D = 3'd3,
     		   E = 3'd4, F = 3'd5;
     reg [2:0] next_state;
-    
+
     always @ (*) begin
         case (y)
             A		:	next_state = w ? A : B;
@@ -21,6 +21,6 @@ module top_module (
             default	:	next_state = A;
         endcase
     end
-    
+
     assign Y2 = (next_state ** C || next_state ** D);
 endmodule

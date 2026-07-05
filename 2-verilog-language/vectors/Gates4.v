@@ -1,6 +1,6 @@
 // HDLBits: Gates4  —  https://hdlbits.01xz.net/wiki/Gates4
 
-module top_module( 
+module top_module(
     input [3:0] in,
     output out_and,
     output out_or,

@@ -1,11 +1,11 @@
 // HDLBits: Adder100i  —  https://hdlbits.01xz.net/wiki/Adder100i
 
-module top_module( 
+module top_module(
     input [99:0] a, b,
     input cin,
     output [99:0] cout,
     output [99:0] sum );
-    
+
     assign {cout[0], sum[0]} = a[0] + b[0] + cin;
     genvar i;
     generate

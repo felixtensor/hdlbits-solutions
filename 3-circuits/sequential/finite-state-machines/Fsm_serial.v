@@ -5,7 +5,7 @@ module top_module(
     input in,
     input reset,    // Synchronous reset
     output done
-); 
+);
     //Define all states and intermediate states
     localparam IDLE = 3'd0, START = 3'd1, DATA = 3'd2, STOP = 3'd3, ERROR = 3'd4;
     reg [2:0] state, next_state;
@@ -21,7 +21,7 @@ module top_module(
             ERROR	:	next_state = in ? IDLE : ERROR;
         endcase
     end
-    
+
     //State flip-flops (sequential) with synchronous reset
     always @ (posedge clk) begin
         if (reset)
@@ -29,7 +29,7 @@ module top_module(
         else
             state <= next_state;
     end
-    
+
     //Count data input bit
     always @ (posedge clk) begin
         if (reset)
@@ -39,9 +39,9 @@ module top_module(
             	START	:	count <= 0;
                 DATA	:	count <= count + 4'b1;
                 default	:	count <= count;
-            endcase   
+            endcase
     end
-    
+
     always @ (posedge clk) begin
         case (next_state)
         	STOP	:	temp <= 1;

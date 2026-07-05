@@ -6,10 +6,10 @@ module top_module (
     output reg left,
     output reg down,
     output reg right,
-    output reg up  ); 
-    
+    output reg up  );
+
     always @(*) begin
-        
+
         case(scancode)
             16'he06b : begin up = 1'b0; down = 1'b0; left = 1'b1; right = 1'b0; end
             16'he072 : begin up = 1'b0; down = 1'b1; left = 1'b0; right = 1'b0; end

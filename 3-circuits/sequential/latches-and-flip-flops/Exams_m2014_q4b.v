@@ -2,7 +2,7 @@
 
 module top_module (
     input clk,
-    input d, 
+    input d,
     input ar,   // asynchronous reset
     output q);
     always @ (posedge clk or posedge ar) begin
@@ -11,4 +11,4 @@ module top_module (
         else
             q <= d;
     end
-endmodule 
+endmodule

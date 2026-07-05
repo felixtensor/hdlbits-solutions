@@ -25,7 +25,7 @@ module top_module(
             ERROR	:	next_state = in ? IDLE : ERROR;
         endcase
     end
-    
+
     // State flip-flops (sequential) with synchronous reset
     always @ (posedge clk) begin
         if (reset)
@@ -33,7 +33,7 @@ module top_module(
         else
             state <= next_state;
     end
-    
+
     // Output databytes logic
     always @ (posedge clk) begin
         if (reset)
@@ -44,7 +44,7 @@ module top_module(
                 DATA	:	out <= {in, out[7:1]};
             endcase
     end
-    
+
     // Count data input bit
     always @ (posedge clk) begin
         if (reset)
@@ -54,9 +54,9 @@ module top_module(
             	START	:	count <= 0;
                 DATA	:	count <= count + 4'b1;
                 default	:	count <= count;
-            endcase   
+            endcase
     end
-    
+
     always @ (posedge clk) begin
         case (next_state)
         	STOP	:	temp <= 1;
@@ -68,5 +68,5 @@ module top_module(
     assign done = temp;
     // New: Datapath to latch input bits.
 	assign out_byte = out;
-    
+
 endmodule

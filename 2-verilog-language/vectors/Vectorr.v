@@ -1,6 +1,8 @@
 // HDLBits: Vectorr  —  https://hdlbits.01xz.net/wiki/Vectorr
+// Bit-reversal: reverse the bit order of an 8-bit vector.
+// LSB becomes MSB, MSB becomes LSB.
 
-module top_module( 
+module top_module(
     input [7:0] in,
     output [7:0] out
 );

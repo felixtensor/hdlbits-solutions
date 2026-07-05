@@ -1,8 +1,8 @@
 // HDLBits: Norgate  —  https://hdlbits.01xz.net/wiki/Norgate
 
-module top_module( 
-    input a, 
-    input b, 
+module top_module(
+    input a,
+    input b,
     output out );
     assign out = !(b | a);
 endmodule

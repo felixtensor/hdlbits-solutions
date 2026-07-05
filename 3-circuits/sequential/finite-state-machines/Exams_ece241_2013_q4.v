@@ -8,10 +8,10 @@ module top_module (
     output fr2,
     output fr1,
     output dfr
-); 
+);
 	parameter S0 = 3'd0, S1 = 3'd1, S12 = 3'd2, S2 = 3'd3, S23 = 3'd4, S3 = 3'd5;
     reg [2:0] state, next_state;
-    
+
     //State transtion logic
     always @ (*) begin
         case (state)
@@ -24,7 +24,7 @@ module top_module (
             default	:	next_state = 'dx;
         endcase
     end
-    
+
     //state flip-flops with synchronous reset
     always @ (posedge clk) begin
         if (reset)
@@ -36,7 +36,7 @@ module top_module (
     always @ (*) begin
         case (state)
             S0		:	{fr3, fr2, fr1, dfr} = 4'b1111;
-            S1		:	{fr3, fr2, fr1, dfr} = 4'b0110; 
+            S1		:	{fr3, fr2, fr1, dfr} = 4'b0110;
             S12		:	{fr3, fr2, fr1, dfr} = 4'b0111;
             S2		:	{fr3, fr2, fr1, dfr} = 4'b0010;
             S23		:	{fr3, fr2, fr1, dfr} = 4'b0011;

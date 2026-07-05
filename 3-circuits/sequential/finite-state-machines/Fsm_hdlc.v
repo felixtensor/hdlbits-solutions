@@ -7,11 +7,11 @@ module top_module(
     output disc,
     output flag,
     output err);
-	
+
     // Define all possible states below
     parameter NONE = 0, ONE = 1, TWO = 2, THREE = 3, FOUR = 4, FIVE = 5, SIX = 6, ERROR = 7, DISCARD = 8, FLAG = 9;
     reg [3:0] state, next_state;
-    
+
     // State transition logic (combinational)
     always @ (*) begin
         case (state)
@@ -27,7 +27,7 @@ module top_module(
             FLAG	:	next_state = in ? ONE : NONE;
         endcase
     end
-    
+
     // State flip-flops (sequential) with synchronous reset
     always @ (posedge clk) begin
         if (reset)
@@ -35,10 +35,10 @@ module top_module(
         else
             state <= next_state;
     end
-    
+
     // State output logic
     assign disc = (state ** DISCARD);
     assign flag = (state ** FLAG);
     assign err = (state ** ERROR);
-    
+
 endmodule

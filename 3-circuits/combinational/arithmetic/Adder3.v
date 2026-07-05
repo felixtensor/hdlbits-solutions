@@ -1,6 +1,6 @@
 // HDLBits: Adder3  —  https://hdlbits.01xz.net/wiki/Adder3
 
-module top_module( 
+module top_module(
     input [2:0] a, b,
     input cin,
     output [2:0] cout,

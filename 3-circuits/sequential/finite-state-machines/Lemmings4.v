@@ -10,13 +10,13 @@ module top_module(
     output walk_left,
     output walk_right,
     output aaah,
-    output digging ); 
-	
+    output digging );
+
     // Parameter LEFT, RIGHT, FALL_L, FALL_R, DIG_L, DIG_R, SPLAT;
     parameter LEFT = 0, RIGHT = 1, FALL_L = 2, FALL_R = 3, DIG_L = 4, DIG_R = 5, SPLAT = 6;
     reg [2:0] state, next_state;
     reg [15:0] threshold;
-    
+
     always @ (*) begin
         // State transition logic
         case (state)
@@ -29,7 +29,7 @@ module top_module(
             SPLAT	:	next_state = SPLAT;
         endcase
     end
-    
+
     always @ (posedge clk or posedge areset) begin
     	// State Flip-Flops with asynchronous reset
         if (areset)

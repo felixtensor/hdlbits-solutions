@@ -14,7 +14,7 @@ module top_module(
     assign next_state[C] = state[B] & ~in | state[D] & ~in;
     assign next_state[D] = state[C] & in;
 
-    // Output logic: 
+    // Output logic:
     assign out = state[D];
 
 endmodule

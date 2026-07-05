@@ -8,6 +8,6 @@ module top_module (
         if (a)
             q <= 4'h4;
         else
-            q <= (q + 4'h1) % 4'h7; 
+            q <= (q + 4'h1) % 4'h7;
     end
 endmodule

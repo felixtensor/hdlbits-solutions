@@ -18,7 +18,7 @@ module top_module (
             8'h3d: out = 7;
             8'h3e: out = 8;
             8'h46: out = 9;
-            default: begin 
+            default: begin
                 valid = 0;
                 out = 0;
             end

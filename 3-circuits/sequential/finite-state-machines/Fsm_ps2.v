@@ -5,11 +5,11 @@ module top_module(
     input [7:0] in,
     input reset,    // Synchronous reset
     output done); //
-	
+
     parameter BYTE1 = 2'd0, BYTE2 = 2'd1, BYTE3 = 2'd2, DONE =2'd3;
     reg [1:0] state;
     reg [1:0] next_state;
-    
+
     // State transition logic (combinational)
     always @ (*) begin
         case (state)
@@ -19,7 +19,7 @@ module top_module(
             DONE	:	next_state = in[3] ? BYTE2 : BYTE1;
         endcase
     end
-    
+
     // State flip-flops (sequential)
     always @ (posedge clk) begin
         if (reset)
@@ -27,8 +27,7 @@ module top_module(
         else
             state <= next_state;
     end
-    
+
     // Output logic
     assign done = (state ** DONE);
 endmodule
-

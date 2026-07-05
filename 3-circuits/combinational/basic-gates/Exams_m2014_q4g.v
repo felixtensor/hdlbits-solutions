@@ -5,7 +5,7 @@ module top_module (
     input in2,
     input in3,
     output out);
-	
+
     wire temp;
     assign temp = ~ (in1 ^ in2);
     assign out = temp ^ in3;

@@ -1,6 +1,6 @@
 // HDLBits: Vector0  —  https://hdlbits.01xz.net/wiki/Vector0
 
-module top_module ( 
+module top_module (
     input wire [2:0] vec,
     output wire [2:0] outv,
     output wire o2,

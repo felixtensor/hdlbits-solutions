@@ -7,7 +7,7 @@ module top_module (
     input d,
     output out_sop,
     output out_pos
-); 
+);
     assign out_sop = (c & d) | (~a & ~b & c);
     assign out_pos = (~a & ~b & c) | (~a & c & d) | (b & c & d);
 endmodule

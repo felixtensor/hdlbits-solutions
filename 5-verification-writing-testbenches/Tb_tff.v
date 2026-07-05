@@ -5,7 +5,7 @@ module top_module ();
     reg reset;
     reg t;
     wire q;
-    
+
     tff tff0 (.clk(clk),
               .reset(reset),
               .t(t),
@@ -18,6 +18,6 @@ module top_module ();
         reset = 1'b0;
         t = 1'b1;
     end
-    
+
     always #5 clk = ~clk;
 endmodule

@@ -8,8 +8,8 @@ module top_module(
     input ground,
     output walk_left,
     output walk_right,
-    output aaah ); 
-    
+    output aaah );
+
     // parameter LEFT=0, RIGHT=1, ...
     parameter LEFT = 0, RIGHT = 1, FALL_L = 2, FALL_R = 3;
     reg [1:0] state, next_state;

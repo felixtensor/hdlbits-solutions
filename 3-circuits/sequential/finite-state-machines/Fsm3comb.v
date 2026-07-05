@@ -7,7 +7,7 @@ module top_module(
     output out); //
 
     parameter A=0, B=1, C=2, D=3;
-    
+
     // State transition logic: next_state = f(state, in)
     always @ (*) begin
         case (state)

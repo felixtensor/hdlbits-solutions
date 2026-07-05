@@ -9,4 +9,3 @@ module top_module (
     assign out = sel != 0 ? a : b ;
 
 endmodule
-

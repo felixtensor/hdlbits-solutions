@@ -1,6 +1,6 @@
 // HDLBits: Adder100  —  https://hdlbits.01xz.net/wiki/Adder100
 
-module top_module( 
+module top_module(
     input [99:0] a, b,
     input cin,
     output cout,

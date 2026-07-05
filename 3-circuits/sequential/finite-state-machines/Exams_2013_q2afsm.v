@@ -5,10 +5,10 @@ module top_module (
     input resetn,    // active-low synchronous reset
     input [3:1] r,   // request
     output [3:1] g   // grant
-); 
+);
 	localparam A = 2'b00, B = 2'b01, C = 2'b10, D = 2'b11;
     reg [1:0] state, next_state;
-    
+
     always @ (*) begin
         case (state)
             A		:	next_state = r[1] ? B : (r[2] ? C : (r[3] ? D : A));
@@ -18,14 +18,14 @@ module top_module (
             default	:	next_state = A;
         endcase
     end
-    
+
     always @ (posedge clk) begin
         if (~resetn)
             state <= A;
         else
             state <= next_state;
     end
-    
+
     always @ (*) begin
         if (state ** B)
             g[1] = 1;

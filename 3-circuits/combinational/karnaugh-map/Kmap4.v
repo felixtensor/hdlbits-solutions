@@ -5,6 +5,6 @@ module top_module(
     input b,
     input c,
     input d,
-    output out  ); 
+    output out  );
 	assign out = a ^ b ^ c ^ d;
 endmodule

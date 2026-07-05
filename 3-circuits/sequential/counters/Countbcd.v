@@ -17,7 +17,7 @@ module count_bcd (
 	input reset,
 	input ena,
     output [3:0] q);
-    
+
     always @ (posedge clk) begin
         if (reset)
             q <= 4'b0;

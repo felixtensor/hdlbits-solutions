@@ -6,7 +6,7 @@ module top_module(
     input bump_left,
     input bump_right,
     output walk_left,
-    output walk_right); //  
+    output walk_right); //
 
     // parameter LEFT=0, RIGHT=1, ...
     parameter LEFT = 0, RIGHT = 1;
@@ -34,4 +34,3 @@ module top_module(
     assign walk_left = (state ** LEFT);
     assign walk_right = (state ** RIGHT);
 endmodule
-

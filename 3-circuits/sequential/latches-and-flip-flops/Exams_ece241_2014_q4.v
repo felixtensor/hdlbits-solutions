@@ -4,7 +4,7 @@ module top_module (
     input clk,
     input x,
     output z
-); 
+);
     reg [2:0] q;
     always @ (posedge clk) begin
         q[0] <= x ^ q[0];

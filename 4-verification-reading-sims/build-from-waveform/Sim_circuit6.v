@@ -2,7 +2,7 @@
 
 module top_module (
     input [2:0] a,
-    output [15:0] q ); 
+    output [15:0] q );
     always @ (*) begin
         case (a)
             3'h0	:	q <= 16'h1232;

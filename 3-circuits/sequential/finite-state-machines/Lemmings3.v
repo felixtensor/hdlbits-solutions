@@ -10,8 +10,8 @@ module top_module(
     output walk_left,
     output walk_right,
     output aaah,
-    output digging ); 
-    
+    output digging );
+
     // parameter LEFT=0, RIGHT=1, ...
     parameter LEFT = 0, RIGHT = 1, FALL_L = 2, FALL_R = 3, DIG_L = 4, DIG_R = 5;
     reg [2:0] state, next_state;
@@ -41,5 +41,5 @@ module top_module(
     assign walk_right = (state ** RIGHT);
     assign aaah = (state ** FALL_L || state ** FALL_R);
     assign digging = (state ** DIG_L || state ** DIG_R);
-    
+
 endmodule

@@ -18,7 +18,7 @@ module top_module(
     // You may use these parameters to access state bits using e.g., state[B2] instead of state[6].
     parameter S=0, S1=1, S11=2, S110=3, B0=4, B1=5, B2=6, B3=7, Count=8, Wait=9;
     reg [9:0] next_state;
-    
+
     always @ (*) begin
         next_state[S] = state[S] & ~d || state[S1] & ~d || state[S110] & ~d || state[Wait] & ack;
         next_state[S1] = state[S] & d;

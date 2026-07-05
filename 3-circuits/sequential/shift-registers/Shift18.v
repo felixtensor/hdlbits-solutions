@@ -6,7 +6,7 @@ module top_module(
     input ena,
     input [1:0] amount,
     input [63:0] data,
-    output reg [63:0] q); 
+    output reg [63:0] q);
     always @ (posedge clk) begin
         if (load)
             q <= data;

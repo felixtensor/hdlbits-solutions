@@ -1,6 +1,6 @@
 // HDLBits: Vector2  —  https://hdlbits.01xz.net/wiki/Vector2
 
-module top_module( 
+module top_module(
     input [31:0] in,
     output [31:0] out );//
     assign out[31:24] = in[7:0];
